@@ -10,13 +10,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayerModel implements PlayerModelInterface, PlayerSubject {
+public class PlayerModel implements PlayerModelInterface{
 
     private Clip currentClip;
     private List<File> availableFiles;
     private Path musicDirectory;
 
-    //TODO: You may add attribues if you need them.
+    //You may add attribues if you need them.
     private String currentSong;
     private List<PlayerObserver> observers;
 
@@ -30,7 +30,7 @@ public class PlayerModel implements PlayerModelInterface, PlayerSubject {
 
     @Override
     public void playSong(String fileName) {
-        //TODO: Ensure only one song/audio clip plays at a time
+        //Ensure only one song/audio clip plays at a time
         if(currentClip != null && currentClip.isOpen()) {
             currentClip.stop();
             currentClip.flush();
@@ -46,7 +46,7 @@ public class PlayerModel implements PlayerModelInterface, PlayerSubject {
             currentSong = fileName;
             notifyObservers();
 
-            //TODO: Use a LineListener to receive notifications when an audio clip stops playing because it's over
+            //Use a LineListener to receive notifications when an audio clip stops playing because it's over
             currentClip.addLineListener(event -> {
                 if (event.getType() == LineEvent.Type.STOP) {
                     if(currentClip.getFrameLength() == currentClip.getFramePosition()) {
@@ -85,7 +85,7 @@ public class PlayerModel implements PlayerModelInterface, PlayerSubject {
 
     @Override
     public void stopSong() {
-        if (currentClip != null) {
+        if (currentClip != null && isSongPlaying()) {
             currentClip.stop();
             notifyObservers();
         }

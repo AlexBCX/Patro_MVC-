@@ -5,7 +5,6 @@ import domain.PlayerModelInterface;
 import view.PlayerViewInterface;
 
 public class PlayerController implements PlayerControllerInterface {
-    //TODO: atributos.
     PlayerModelInterface model;
     PlayerViewInterface view;
 
@@ -16,7 +15,9 @@ public class PlayerController implements PlayerControllerInterface {
 
     @Override
     public void setPlayerView(PlayerViewInterface newView) {
-
+        view.setVisible(false);
+        this.view=newView;
+        view.setVisible(true);
     }
 
     @Override
@@ -27,10 +28,11 @@ public class PlayerController implements PlayerControllerInterface {
     @Override
     public void stopSong() {
         model.stopSong();
+
     }
 
     @Override
     public void switchView() {
-        view.switchView();
+       //todo: view.switchView(); implementar mas tarde
     }
 }

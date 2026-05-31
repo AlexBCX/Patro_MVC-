@@ -9,8 +9,8 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-// la va a tocar la giuliana, diosito danos suerte
-public class ListPlayerView extends JFrame implements PlayerViewInterface { //TODO: Complete class header
+
+public class ListPlayerView extends JFrame { //TODO: Complete class header
     private JButton btnStop = new JButton("⏹ Stop");
     private JButton btnSwitch = new JButton("⟳ Switch");
     private JList<String> songList = new JList<>();
@@ -90,13 +90,5 @@ public class ListPlayerView extends JFrame implements PlayerViewInterface { //TO
 
     }
 
-
-
-    @Override
-    public void dispose(){
-        //TODO: Something should be done here, before disposing of the view.
-        super.dispose();
-    }
-    
 
 }

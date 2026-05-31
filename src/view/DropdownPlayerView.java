@@ -1,13 +1,15 @@
 package view;
 
 
+import controller.PlayerControllerInterface;
 import domain.PlayerModelInterface;
+import observer.PlayerObserver;
 
 import javax.swing.*;
 import java.awt.*;
 
 
-public class DropdownPlayerView extends JFrame  { //TODO: Complete class header
+public class DropdownPlayerView extends JFrame implements PlayerObserver, PlayerViewInterface { //Complete class header
     private JComboBox<String> songDropdown = new JComboBox<>();
     private JButton btnPlay = new JButton("▶ Play");
     private JButton btnStop = new JButton("⏹ Stop");
@@ -15,10 +17,13 @@ public class DropdownPlayerView extends JFrame  { //TODO: Complete class header
 
     private JLabel lblStatus;
 
-    //TODO: Add missing attributes
+    //Add missing attributes
+    private PlayerModelInterface model; //Per als updates
+    private PlayerControllerInterface controller;
 
     public DropdownPlayerView(PlayerModelInterface model) {
-        //TODO: Do something with input model
+        //Do something with input model
+        this.model = model;
 
 
         setTitle("Compact MVC Player");
@@ -37,13 +42,16 @@ public class DropdownPlayerView extends JFrame  { //TODO: Complete class header
         setTextForLblStatus();
         add(lblStatus);
 
-        //TODO: Populate dropdown with song list
+        // Populate dropdown with song list
+
+        setSongListData(model.getFileNameList().toArray(new String[0]));
 
         addPlayListener();
         addStopListener();
         addSwitchListener();
 
-        //TODO: Add instruction to follow MVC pattern
+        // Add instruction to follow MVC pattern
+        model.addObserver(this);
 
     }
 
@@ -52,15 +60,33 @@ public class DropdownPlayerView extends JFrame  { //TODO: Complete class header
     }
 
     private void addPlayListener(){
-        //TODO: Complete to capture play button clicks
+       btnPlay.addActionListener(e -> {
+           if(controller != null){
+               String selectedSong = (String) songDropdown.getSelectedItem();
+               if (selectedSong != null) {
+                   controller.playSelectedSong(selectedSong);
+                   setTextForLblStatus();
+               }
+           }
+       });
     }
 
     private void addStopListener() {
-        //TODO: Complete to capture stop button clicks
-    }
+        btnStop.addActionListener(e -> {
+            if(controller != null){
+                controller.stopSong();
+                setTextForLblStatus();
+            }
+        });}
+
 
     private void addSwitchListener(){
-        //TODO: Complete to capture switch button clicks
+        //Complete to capture switch button clicks
+        btnSwitch.addActionListener(e -> {
+            if(controller!=null){
+                controller.switchView();
+            }
+        });
     }
 
     /**
@@ -70,14 +96,23 @@ public class DropdownPlayerView extends JFrame  { //TODO: Complete class header
      */
     private void setSongListData(String[] names) {
         //TODO: This may help you populate the song list in the UI
-
+        //TODO: MOSTRAR CANCIONES
     }
 
 
     @Override
+    public void setController(PlayerControllerInterface playerController) {
+        this.controller = playerController;
+    }
+
+    @Override
     public void dispose() {
-        //TODO: Something should be done here, before disposing of the view.
+        model.removeObserver(this);
         super.dispose();
     }
 
+    @Override
+    public void update() {
+        setSongListData(model.getFileNameList().toArray(new String[0]));
+    }
 }

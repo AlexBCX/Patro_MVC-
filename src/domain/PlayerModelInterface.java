@@ -1,8 +1,10 @@
 package domain;
 
+import observer.PlayerSubject;
+
 import java.util.List;
 
-public interface PlayerModelInterface{ //TODO: You may need to complete this header
+public interface PlayerModelInterface extends PlayerSubject { //TODO: You may need to complete this header
 
     /*THIS INTERFACE SHOULD NOT NEED MORE METHODS*/
 
