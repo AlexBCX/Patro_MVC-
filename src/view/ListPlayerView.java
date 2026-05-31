@@ -1,6 +1,7 @@
 package view;
 
 
+import controller.PlayerController;
 import domain.PlayerModelInterface;
 
 import javax.swing.*;
@@ -8,19 +9,21 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
-public class ListPlayerView extends JFrame { //TODO: Complete class header
+// la va a tocar la giuliana, diosito danos suerte
+public class ListPlayerView extends JFrame implements PlayerViewInterface { //TODO: Complete class header
     private JButton btnStop = new JButton("⏹ Stop");
     private JButton btnSwitch = new JButton("⟳ Switch");
     private JList<String> songList = new JList<>();
     private JLabel lblStatus = new JLabel("Select a song to start");
 
     //TODO: Add missing attributes
-
+    private PlayerModelInterface model;
+    private PlayerController controller;
 
     public ListPlayerView(PlayerModelInterface model) {
 
         //TODO: Do something with input model
+        this.model = model;
 
         setTitle("MVC Audio Player");
         setSize(400, 300);
@@ -40,6 +43,7 @@ public class ListPlayerView extends JFrame { //TODO: Complete class header
 
 
         //TODO: Populate JList with song list
+        setSongListData(model.getFileNameList().toArray(new String[0]));
 
         addClickedSongListener();
         addStopListener();
@@ -48,6 +52,8 @@ public class ListPlayerView extends JFrame { //TODO: Complete class header
 
 
         //TODO: Add instruction to follow MVC pattern
+
+
     }
 
 

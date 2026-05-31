@@ -1,5 +1,6 @@
 package main;
 
+import controller.PlayerController;
 import controller.PlayerControllerInterface;
 import domain.DirectoryWatcher;
 import domain.PlayerModel;
@@ -26,7 +27,7 @@ public class Application {
         view = new DropdownPlayerView(model);
         currentViewType = ViewType.DROPDOWN;
         watcher = new DirectoryWatcher(directoryPath,model);
-
+        controller = new PlayerController(model,view);
         // TODO: Create controller
 
         view.setVisible(true);
