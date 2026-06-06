@@ -26,6 +26,8 @@ public class PlayerModel implements PlayerModelInterface{
         this.musicDirectory = musicDirectory;
         availableFiles = new ArrayList<>();
         observers = new ArrayList<>();
+        currentSong ="";
+        loadFileInfo();
     }
 
     @Override
@@ -87,6 +89,7 @@ public class PlayerModel implements PlayerModelInterface{
     public void stopSong() {
         if (currentClip != null && isSongPlaying()) {
             currentClip.stop();
+            currentSong = "";
             notifyObservers();
         }
     }

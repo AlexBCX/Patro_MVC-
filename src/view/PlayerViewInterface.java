@@ -26,5 +26,7 @@ public interface PlayerViewInterface  { //TODO: You may need to complete this he
      * In this case, the method should be overridden to do an additional thing BEFORE calling super.dispose
      */
     void dispose();
+
+    void switchView();
 }
 

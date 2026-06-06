@@ -15,7 +15,7 @@ public class DropdownPlayerView extends JFrame implements PlayerObserver, Player
     private JButton btnStop = new JButton("⏹ Stop");
     private JButton btnSwitch = new JButton("⟳ Switch");
 
-    private JLabel lblStatus;
+    private JLabel lblStatus =  new JLabel();
 
     //Add missing attributes
     private PlayerModelInterface model; //Per als updates
@@ -56,7 +56,11 @@ public class DropdownPlayerView extends JFrame implements PlayerObserver, Player
     }
 
     private void setTextForLblStatus() {
-        //TODO: Complete this. Show the appropriate status text in the UI, depending on whether a song is playing or not.
+        if (model != null && model.isSongPlaying()) {
+            lblStatus.setText("Now playing: " + model.getCurrentSongName());
+        } else {
+            lblStatus.setText("Select song from dropdown and click play");
+        }
     }
 
     private void addPlayListener(){
@@ -95,9 +99,15 @@ public class DropdownPlayerView extends JFrame implements PlayerObserver, Player
      * @param names
      */
     private void setSongListData(String[] names) {
-        //TODO: This may help you populate the song list in the UI
-        //TODO: MOSTRAR CANCIONES
+        //This may help you populate the song list in the UI
+        //"afegim" CANCIONES
+        songDropdown.removeAllItems();
+        for(String songName : names){
+            songDropdown.addItem(songName);
+        }
     }
+
+
 
 
     @Override
@@ -112,7 +122,13 @@ public class DropdownPlayerView extends JFrame implements PlayerObserver, Player
     }
 
     @Override
+    public void switchView() {
+        dispose();
+    }
+
+    @Override
     public void update() {
         setSongListData(model.getFileNameList().toArray(new String[0]));
+        setTextForLblStatus();
     }
 }
